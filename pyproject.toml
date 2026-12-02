@@ -1,10 +1,10 @@
 [project]
 name = "smart-farming"
 version = "0.1.0"
-description = "Add your description here"
+description = "Early detection of water-stressed and diseased farmland in Morocco's Saïss plain using Sentinel-2, IoT and AI."
 readme = "README.md"
 authors = [
-    { name = "douaeaabbar", email = "<douaeabbar00@gmail.com>" }
+    { name = "Douae Aabbar", email = "douaeabbar00@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = []
@@ -26,7 +26,7 @@ dev = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]   # erreurs, imports triés, syntaxe moderne, bugs probables
