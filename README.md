@@ -80,7 +80,7 @@ smart-farming-saiss/
 Prérequis : [uv](https://docs.astral.sh/uv/) et Git.
 
 ```bash
-git clone https://github.com/<ton-compte>/smart-farming-saiss.git
+git clone https://github.com/douaeaabbar/smart-farming-saiss.git
 cd smart-farming-saiss
 uv sync                        # installe Python 3.12 et les dépendances
 uv run pre-commit install      # active les vérifications avant chaque commit
