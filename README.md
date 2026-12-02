@@ -1,1 +1,119 @@
-# smart-farming-saiss
+# Smart Farming Saïss — Surveillance intelligente des cultures
+
+Détecter tôt les zones agricoles en manque d'eau ou malades dans la plaine du Saïss (Maroc), à partir d'images satellite, de données météo, de capteurs IoT et d'intelligence artificielle.
+
+> Projet en cours de réalisation — Master Ingénierie des Systèmes d'Information (IA & Systèmes Intelligents), SUPMTI Rabat.
+
+## Problématique
+
+L'agriculture est un pilier de l'économie marocaine : emplois ruraux, alimentation, exportations. Dans la plaine du Saïss, la baisse des nappes et les sécheresses répétées rendent les cultures de plus en plus vulnérables. Aujourd'hui, on repère une zone en manque d'eau ou malade par des visites sur le terrain, souvent trop tard pour éviter les pertes.
+
+**Comment détecter tôt et localiser ces zones, automatiquement et à faible coût, grâce aux données satellite et à l'IA ?**
+
+## La solution en bref
+
+- **Le satellite** (Sentinel-2) repère les zones où les plantes vont mal : le symptôme.
+- **La météo et les capteurs** disent si c'est à cause du manque d'eau : la cause.
+- **Le drone** regarde de près pour trouver où exactement est le problème, et **la photo de feuille** dit quelle maladie c'est.
+- **Le score de risque** donne une note de 0 à 100 à chaque zone, avec sa cause principale.
+- **La carte interactive** montre à l'agronome où aller en premier.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    S2[Sentinel-2] --> ING[Ingestion]
+    DR[Drone simulé] --> ING
+    OM[Open-Meteo] --> ING
+    IOT[Capteurs IoT simulés - MQTT] --> ING
+    ING --> PRE[Prétraitement : nuages, NDVI / NDMI / NDRE, zones H3]
+    PRE --> CLS[Classification des maladies - EfficientNet]
+    PRE --> SEG[Segmentation des anomalies - U-Net]
+    PRE --> RISK[Score de risque par zone]
+    CLS --> RISK
+    SEG --> RISK
+    RISK --> DB[(PostGIS)]
+    DB --> API[API FastAPI]
+    API --> DASH[Dashboard Streamlit + carte]
+```
+
+Transverse : DVC et MLflow (MLOps), Airflow (orchestration), Docker, GitHub Actions et Azure (DevOps).
+
+📘 Documentation détaillée de chaque bloc : *lien à ajouter*
+
+## Stack technique
+
+| Domaine | Outils |
+|---|---|
+| Géospatial | Sentinel-2 (STAC, Planetary Computer), xarray, rasterio, GeoPandas, H3 |
+| IA | PyTorch, timm (EfficientNet), segmentation-models-pytorch (U-Net) |
+| MLOps | DVC, MLflow |
+| IoT | MQTT, paho-mqtt, Mosquitto |
+| Données et API | PostgreSQL + PostGIS, SQLAlchemy, FastAPI, Pydantic |
+| Visualisation | Streamlit, Folium, Plotly |
+| Orchestration | Apache Airflow |
+| DevOps | uv, ruff, pre-commit, pytest, Docker Compose, GitHub Actions, Azure Container Apps |
+
+## Structure du dépôt
+
+```
+smart-farming-saiss/
+├── src/smart_farming/
+│   ├── ingestion/     # récupération et validation des données
+│   ├── processing/    # nuages, indices, zones H3
+│   ├── models/        # classification et segmentation
+│   ├── risk/          # score de risque
+│   ├── iot/           # simulateur de capteurs
+│   └── db/            # tables PostGIS
+├── api/               # API FastAPI
+├── dashboard/         # application Streamlit
+├── dags/              # pipeline Airflow
+├── config/            # paramètres (AOI, poids du score…)
+├── notebooks/         # explorations
+├── tests/             # tests pytest
+├── docs/              # documentation
+└── data/              # données (non versionnées dans Git, gérées par DVC)
+```
+
+## Installation
+
+Prérequis : [uv](https://docs.astral.sh/uv/) et Git.
+
+```bash
+git clone https://github.com/<ton-compte>/smart-farming-saiss.git
+cd smart-farming-saiss
+uv sync                        # installe Python 3.11 et les dépendances
+uv run pre-commit install      # active les vérifications avant chaque commit
+uv run pytest                  # lance les tests
+```
+
+## Avancement
+
+- [x] Spécification (problématique, données, métriques, critères d'acceptation)
+- [ ] T1 — Dépôt et environnement de travail
+- [ ] T2 — Test d'accès aux 5 sources de données
+- [ ] T3 — Images Sentinel-2 de la saison 2025-2026, masque des nuages
+- [ ] T4 — Indices NDVI, NDMI, NDRE et séries temporelles
+- [ ] T5 — Modèle de base de classification des maladies (MLflow)
+- [ ] T6 — Carte v0 dans Streamlit
+- [ ] Segmentation, score de risque, IoT, PostGIS, API, Airflow, Docker, CI/CD, Azure
+
+## Zone d'étude
+
+Environ 20 × 20 km autour d'Aïn Taoujdate, au cœur de la plaine du Saïss (longitude −5,32 à −5,10 ; latitude 33,84 à 34,02). Saison suivie : octobre 2025 à juin 2026, comparée aux 5 saisons précédentes.
+
+## Limites connues
+
+- Les zones signalées sont des **anomalies détectées** : elles demandent une vérification sur le terrain par un agronome.
+- Le drone et les capteurs IoT sont **simulés** ; les images aériennes d'entraînement (Agriculture-Vision) proviennent de fermes américaines.
+- Les maladies de l'olivier et des céréales ne sont pas couvertes (absentes du jeu PlantVillage).
+- La météo provient de modèles (Open-Meteo), pas d'une station installée sur les parcelles.
+
+## Auteure
+
+**Douae Aabbar** — Master Ingénierie des Systèmes d'Information (IA & Systèmes Intelligents), SUPMTI Rabat
+LinkedIn : https://www.linkedin.com/in/douae-aabbar2002/
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).
