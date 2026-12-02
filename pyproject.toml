@@ -8,10 +8,15 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "dask>=2026.11.0",
     "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "odc-stac>=0.5.3",
     "paho-mqtt>=2.2.0",
+    "pandas>=3.1.2",
     "planetary-computer>=1.0.0",
     "pystac-client>=0.9.1",
+    "zarr>=3.4.2",
 ]
 
 [build-system]
@@ -20,6 +25,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "dvc>=3.67.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -32,3 +38,6 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]   # erreurs, imports triés, syntaxe moderne, bugs probables
+
+[tool.uv]
+python-preference = "only-managed"

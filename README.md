@@ -90,8 +90,8 @@ uv run pytest                  # lance les tests
 ## Avancement
 
 - [x] Spécification (problématique, données, métriques, critères d'acceptation)
-- [ ] T1 — Dépôt et environnement de travail
-- [ ] T2 — Test d'accès aux 5 sources de données
+- [x] T1 — Dépôt et environnement de travail
+- [x] T2 — Test d'accès aux 5 sources de données
 - [ ] T3 — Images Sentinel-2 de la saison 2025-2026, masque des nuages
 - [ ] T4 — Indices NDVI, NDMI, NDRE et séries temporelles
 - [ ] T5 — Modèle de base de classification des maladies (MLflow)
