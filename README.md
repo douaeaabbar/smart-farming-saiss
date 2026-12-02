@@ -39,7 +39,7 @@ flowchart TD
 
 Transverse : DVC et MLflow (MLOps), Airflow (orchestration), Docker, GitHub Actions et Azure (DevOps).
 
-📘 Documentation détaillée de chaque bloc : *lien à ajouter*
+ Documentation détaillée de chaque bloc : *lien à ajouter*
 
 ## Stack technique
 
