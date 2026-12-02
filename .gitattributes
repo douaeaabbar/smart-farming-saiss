@@ -1,1 +1,2 @@
-* text=auto eol=lf
+#oblige Git à enregistrer tous les fichiers texte avec la fin de ligne de Linux (LF), même si tu travailles sous Windows.
+* text=auto eol=lf 
