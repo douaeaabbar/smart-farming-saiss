@@ -93,7 +93,7 @@ uv run pytest                  # lance les tests
 - [x] T1 — Dépôt et environnement de travail
 - [x] T2 — Test d'accès aux 5 sources de données
 - [x] T3 — Images Sentinel-2 de la saison 2025-2026, masque des nuages
-- [ ] T4 — Indices NDVI, NDMI, NDRE et séries temporelles
+- [x] T4 — Indices NDVI, NDMI, NDRE et séries temporelles
 - [ ] T5 — Modèle de base de classification des maladies (MLflow)
 - [ ] T6 — Carte v0 dans Streamlit
 - [ ] Segmentation, score de risque, IoT, PostGIS, API, Airflow, Docker, CI/CD, Azure

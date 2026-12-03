@@ -1,0 +1,13 @@
+stages:
+  indices:
+    cmd: uv run python -m smart_farming.processing.indices
+    deps:
+    - data/raw/sentinel2
+    - src/smart_farming/ingestion/sentinel.py
+    - src/smart_farming/processing/indices.py
+    outs:
+    - data/processed/indices
+    - reports/figures:
+        cache: false
+    - reports/series_indices.csv:
+        cache: false

@@ -1,0 +1,33 @@
+schema: '2.0'
+stages:
+  indices:
+    cmd: uv run python -m smart_farming.processing.indices
+    deps:
+    - path: data/raw/sentinel2
+      hash: md5
+      md5: 881fb26a78629fc9abe441dae90a3551.dir
+      size: 402482133
+      nfiles: 1414
+    - path: src/smart_farming/ingestion/sentinel.py
+      hash: md5
+      md5: 5cde6e02a791bf8cf06a9722e5bb5b9f
+      size: 4862
+    - path: src/smart_farming/processing/indices.py
+      hash: md5
+      md5: 1db7653b3cf6cc65d81dad1671e1c868
+      size: 4171
+    outs:
+    - path: data/processed/indices
+      hash: md5
+      md5: 5563eb33cef37c8e9098733e187bb2b8.dir
+      size: 414120905
+      nfiles: 712
+    - path: reports/figures
+      hash: md5
+      md5: 70fd06b9a2cbfeecdae7a1ce91c61f15.dir
+      size: 1581578
+      nfiles: 2
+    - path: reports/series_indices.csv
+      hash: md5
+      md5: 627b0419763ce8d187afbbd483e0b790
+      size: 2296
