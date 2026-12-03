@@ -14,8 +14,8 @@ stages:
       size: 4862
     - path: src/smart_farming/processing/indices.py
       hash: md5
-      md5: 1db7653b3cf6cc65d81dad1671e1c868
-      size: 4171
+      md5: a52cc08505f37d6a6c4196520df7c2c2
+      size: 4135
     outs:
     - path: data/processed/indices
       hash: md5

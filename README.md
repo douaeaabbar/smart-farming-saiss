@@ -117,3 +117,7 @@ LinkedIn : https://www.linkedin.com/in/douae-aabbar2002/
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
+
+## Premiers Résultats
+![NDVI de l'AOI du Saïss le 18 mars 2026](reports/figures/carte_ndvi.png)
+![Indices moyens sur l'AOI du Saïss](reports/figures/series_indices.png)
