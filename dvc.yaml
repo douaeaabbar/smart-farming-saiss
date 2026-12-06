@@ -2,12 +2,40 @@ stages:
   indices:
     cmd: uv run python -m smart_farming.processing.indices
     deps:
-    - data/raw/sentinel2
-    - src/smart_farming/ingestion/sentinel.py
-    - src/smart_farming/processing/indices.py
+      - data/raw/sentinel2
+      - src/smart_farming/ingestion/sentinel.py
+      - src/smart_farming/processing/indices.py
     outs:
-    - data/processed/indices
-    - reports/figures:
-        cache: false
-    - reports/series_indices.csv:
-        cache: false
+      - data/processed/indices
+      - reports/figures:
+          cache: false
+      - reports/series_indices.csv:
+          cache: false
+
+  split:
+    cmd: uv run python -m smart_farming.models.split
+    deps:
+      - data/raw/plantvillage
+      - src/smart_farming/models/split.py
+    outs:
+      - data/processed/plantvillage/split.csv
+
+  features:
+    cmd: uv run python -m smart_farming.models.features
+    deps:
+      - data/processed/plantvillage/split.csv
+      - src/smart_farming/models/features.py
+    outs:
+      - data/processed/features
+
+  train:
+    cmd: uv run python -m smart_farming.models.train
+    deps:
+      - data/processed/features
+      - src/smart_farming/models/train.py
+    outs:
+      - reports/t5_rapport_classes.csv:
+          cache: false
+    metrics:
+      - reports/metriques_t5.json:
+          cache: false

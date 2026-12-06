@@ -31,3 +31,58 @@ stages:
       hash: md5
       md5: 627b0419763ce8d187afbbd483e0b790
       size: 2296
+  split:
+    cmd: uv run python -m smart_farming.models.split
+    deps:
+    - path: data/raw/plantvillage
+      hash: md5
+      md5: 2be0d98e3f2d56379c50d2099165a524.dir
+      size: 447076767
+      nfiles: 27545
+    - path: src/smart_farming/models/split.py
+      hash: md5
+      md5: a6d260b21d4ebbbb2db9478efc49cc43
+      size: 2535
+    outs:
+    - path: data/processed/plantvillage/split.csv
+      hash: md5
+      md5: 8ddfe9ebcd2bccfb85578ad4a0fa87fa
+      size: 4826688
+  features:
+    cmd: uv run python -m smart_farming.models.features
+    deps:
+    - path: data/processed/plantvillage/split.csv
+      hash: md5
+      md5: 8ddfe9ebcd2bccfb85578ad4a0fa87fa
+      size: 4826688
+    - path: src/smart_farming/models/features.py
+      hash: md5
+      md5: 7fe7b644ee48eaf78c3d2b175834df05
+      size: 3367
+    outs:
+    - path: data/processed/features
+      hash: md5
+      md5: d52ab8bfb6d2149069ab91c2e51dbaba.dir
+      size: 131633407
+      nfiles: 3
+  train:
+    cmd: uv run python -m smart_farming.models.train
+    deps:
+    - path: data/processed/features
+      hash: md5
+      md5: d52ab8bfb6d2149069ab91c2e51dbaba.dir
+      size: 131633407
+      nfiles: 3
+    - path: src/smart_farming/models/train.py
+      hash: md5
+      md5: 95bf22a2e518ad0df9808e1377d7dc89
+      size: 2993
+    outs:
+    - path: reports/metriques_t5.json
+      hash: md5
+      md5: 705c50bdcf6e98bb837b98a50c0a301b
+      size: 134
+    - path: reports/t5_rapport_classes.csv
+      hash: md5
+      md5: 41321d5dc1d821d1c8cdf2a55dc3aa03
+      size: 1207
