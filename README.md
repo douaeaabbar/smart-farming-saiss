@@ -94,8 +94,8 @@ uv run pytest                  # lance les tests
 - [x] T2 — Test d'accès aux 5 sources de données
 - [x] T3 — Images Sentinel-2 de la saison 2025-2026, masque des nuages
 - [x] T4 — Indices NDVI, NDMI, NDRE et séries temporelles
-- [ ] T5 — Modèle de base de classification des maladies (MLflow)
-- [ ] T6 — Carte v0 dans Streamlit
+- [x] T5 — Modèle de base de classification des maladies (MLflow)
+- [x] T6 — Carte v0 dans Streamlit
 - [ ] Segmentation, score de risque, IoT, PostGIS, API, Airflow, Docker, CI/CD, Azure
 
 ## Zone d'étude
@@ -118,6 +118,26 @@ LinkedIn : https://www.linkedin.com/in/douae-aabbar2002/
 
 MIT — voir [LICENSE](LICENSE).
 
-## Premiers Résultats
+## Premiers résultats
+
+### Indices de végétation (T4)
 ![NDVI de l'AOI du Saïss le 18 mars 2026](reports/figures/carte_ndvi.png)
 ![Indices moyens sur l'AOI du Saïss](reports/figures/series_indices.png)
+
+### Détection des maladies des feuilles (T5)
+EfficientNet-B0 pré-entraîné et figé (extracteur de 1 280 caractéristiques) + régression logistique, sur 21 classes PlantVillage (pommier, vigne, pomme de terre, tomate), après retrait des doublons et séparation stratifiée 70 / 15 / 15.
+
+| Métrique (ensemble de test, 4 129 images) | Valeur |
+|---|---|
+| F1 macro | **0,970** (cible ≥ 0,95) |
+| Exactitude | 0,973 |
+
+Les erreurs restent entre maladies d'une même plante ; la principale confusion oppose *Tomato Spider Mites* et *Tomato Target Spot* (taches dispersées similaires).
+
+![Matrice de confusion sur le test](reports/t5_matrice_confusion.png)
+
+### Tableau de bord v0 (T6)
+```bash
+uv run streamlit run dashboard/app.py
+```
+Carte interactive de l'indice choisi (NDVI, NDMI ou NDRE) pour chacune des 39 dates de la saison, avec la courbe des moyennes.

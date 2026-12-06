@@ -75,13 +75,17 @@ stages:
       nfiles: 3
     - path: src/smart_farming/models/train.py
       hash: md5
-      md5: 95bf22a2e518ad0df9808e1377d7dc89
-      size: 2993
+      md5: 437e99b4a334ba6eb4afa8e934d19afd
+      size: 4750
     outs:
     - path: reports/metriques_t5.json
       hash: md5
       md5: 705c50bdcf6e98bb837b98a50c0a301b
       size: 134
+    - path: reports/t5_matrice_confusion.png
+      hash: md5
+      md5: 00f6291512523a19c5c06801884aea8e
+      size: 316855
     - path: reports/t5_rapport_classes.csv
       hash: md5
       md5: 41321d5dc1d821d1c8cdf2a55dc3aa03

@@ -3,18 +3,25 @@
 import json
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import mlflow
 import mlflow.sklearn
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report, f1_score
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    accuracy_score,
+    classification_report,
+    f1_score,
+)
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 DOSSIER_FEATURES = Path("data/processed/features")
 FICHIER_METRIQUES = Path("reports/metriques_t5.json")
 FICHIER_RAPPORT = Path("reports/t5_rapport_classes.csv")
+FICHIER_MATRICE = Path("reports/t5_matrice_confusion.png")
 VALEURS_C = [0.01, 0.1, 1.0]
 EXPERIENCE = "t5-maladies-feuilles"
 
@@ -32,6 +39,42 @@ def f1_macro(modele, X: np.ndarray, y: np.ndarray) -> float:
 def charger(ensemble: str):
     donnees = np.load(DOSSIER_FEATURES / f"{ensemble}.npz")
     return donnees["X"], donnees["classe"]
+
+
+def nom_court(classe: str) -> str:
+    # "Tomato___Early_blight" -> "Tomato - Early blight"
+    plante, maladie = classe.split("___")
+    return f"{plante} - {maladie.replace('_', ' ')}"
+
+
+def principales_confusions(y_vrai, y_pred, n: int = 5) -> pd.DataFrame:
+    """Les n erreurs les plus fréquentes : vraie classe, classe prédite, nombre."""
+    erreurs = pd.DataFrame({"vraie": y_vrai, "predite": y_pred})
+    erreurs = erreurs[erreurs["vraie"] != erreurs["predite"]]
+    return erreurs.value_counts().head(n).reset_index(name="nombre")
+
+
+def tracer_matrice(y_vrai, y_pred, fichier: Path) -> None:
+    classes = sorted(set(y_vrai))
+    fig, ax = plt.subplots(figsize=(13, 13))
+    ConfusionMatrixDisplay.from_predictions(
+        y_vrai,
+        y_pred,
+        labels=classes,
+        display_labels=[nom_court(c) for c in classes],
+        normalize="true",  # chaque ligne en proportion : 1,00 = toutes bien classées
+        values_format=".2f",
+        xticks_rotation=90,
+        cmap="Greens",
+        colorbar=False,
+        ax=ax,
+    )
+    ax.set_title("Matrice de confusion (test) - EfficientNet-B0 + régression logistique")
+    ax.set_xlabel("Maladie prédite")
+    ax.set_ylabel("Vraie maladie")
+    fig.tight_layout()
+    fig.savefig(fichier, dpi=120)
+    plt.close(fig)
 
 
 def main() -> None:
@@ -58,11 +101,16 @@ def main() -> None:
     predictions = modele.predict(X_test)
     f1_test = f1_score(y_test, predictions, average="macro")
     exactitude = accuracy_score(y_test, predictions)
+    tracer_matrice(y_test, predictions, FICHIER_MATRICE)
+
     with mlflow.start_run(run_id=run_id):
         mlflow.log_metrics({"f1_macro_test": f1_test, "accuracy_test": exactitude})
+        mlflow.log_artifact(str(FICHIER_MATRICE))
         mlflow.sklearn.log_model(modele, name="modele")
 
     print(f"Meilleur C = {C} ; F1 macro test = {f1_test:.4f} ; exactitude test = {exactitude:.4f}")
+    print("Principales confusions sur le test :")
+    print(principales_confusions(y_test, predictions).to_string(index=False))
 
     FICHIER_METRIQUES.parent.mkdir(parents=True, exist_ok=True)
     FICHIER_METRIQUES.write_text(

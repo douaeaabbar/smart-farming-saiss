@@ -36,6 +36,8 @@ stages:
     outs:
       - reports/t5_rapport_classes.csv:
           cache: false
+      - reports/t5_matrice_confusion.png:
+          cache: false
     metrics:
       - reports/metriques_t5.json:
           cache: false
