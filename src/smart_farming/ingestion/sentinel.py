@@ -32,14 +32,14 @@ FICHIER_CUBE = DOSSIER_SORTIE / "saiss_2025-10_2026-06.zarr"
 FICHIER_RAPPORT = DOSSIER_SORTIE / "rapport_dates.csv"
 
 
-def chercher_images():
-    """Cherche les images Sentinel-2 L2A de la saison qui touchent l'AOI."""
+def chercher_images(periode: str = PERIODE, nuages_max: int = NUAGES_MAX_TUILE):
+    """Cherche les images Sentinel-2 L2A de la période qui touchent l'AOI."""
     catalogue = Client.open(STAC_URL, modifier=planetary_computer.sign_inplace)
     recherche = catalogue.search(
         collections=["sentinel-2-l2a"],
         bbox=BBOX_AOI,
-        datetime=PERIODE,
-        query={"eo:cloud_cover": {"lt": NUAGES_MAX_TUILE}},
+        datetime=periode,
+        query={"eo:cloud_cover": {"lt": nuages_max}},
     )
     return recherche.item_collection()
 

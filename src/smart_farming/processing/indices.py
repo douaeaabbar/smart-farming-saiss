@@ -26,12 +26,10 @@ FIGURE_CARTE = DOSSIER_RAPPORT / "figures" / "carte_ndvi.png"
 
 
 # convertit les valeurs brutes de Sentinel-2 en réflectance
-def en_reflectance(bande: xr.DataArray) -> xr.DataArray:
+def en_reflectance(bande: xr.DataArray, decalage=DECALAGE) -> xr.DataArray:
     """Convertit les valeurs brutes en réflectance ; les valeurs impossibles deviennent NaN."""
-    reflectance = (bande - DECALAGE) / ECHELLE
-    return reflectance.where(
-        (reflectance > 0) & (reflectance <= 1)
-    )  # garde la réflectance si >0 et <= à 1 or case vide
+    reflectance = (bande - decalage) / ECHELLE
+    return reflectance.where((reflectance > 0) & (reflectance <= 1))
 
 
 def indice_normalise(a: xr.DataArray, b: xr.DataArray) -> xr.DataArray:
