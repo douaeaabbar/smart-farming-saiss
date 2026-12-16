@@ -41,3 +41,12 @@ stages:
     metrics:
       - reports/metriques_t5.json:
           cache: false
+
+  zones:
+    cmd: uv run python -m smart_farming.processing.zones
+    deps:
+      - data/processed/indices
+      - data/raw/historique
+      - src/smart_farming/processing/zones.py
+    outs:
+      - data/processed/zones

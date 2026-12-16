@@ -10,12 +10,12 @@ stages:
       nfiles: 1414
     - path: src/smart_farming/ingestion/sentinel.py
       hash: md5
-      md5: 5cde6e02a791bf8cf06a9722e5bb5b9f
-      size: 4862
+      md5: 0bef1c403a37b11f5742bba1867bcb40
+      size: 4916
     - path: src/smart_farming/processing/indices.py
       hash: md5
-      md5: a52cc08505f37d6a6c4196520df7c2c2
-      size: 4135
+      md5: 9cebe7bda9b93df5c34789b5a995f830
+      size: 4083
     outs:
     - path: data/processed/indices
       hash: md5
@@ -90,3 +90,26 @@ stages:
       hash: md5
       md5: 41321d5dc1d821d1c8cdf2a55dc3aa03
       size: 1207
+  zones:
+    cmd: uv run python -m smart_farming.processing.zones
+    deps:
+    - path: data/processed/indices
+      hash: md5
+      md5: 5563eb33cef37c8e9098733e187bb2b8.dir
+      size: 414120905
+      nfiles: 712
+    - path: data/raw/historique
+      hash: md5
+      md5: 4d73634278f9b87a8a6d263819ad978c.dir
+      size: 720253651
+      nfiles: 990
+    - path: src/smart_farming/processing/zones.py
+      hash: md5
+      md5: 7f810e7fcdb1a8ebc43fe91ea586c1e0
+      size: 6475
+    outs:
+    - path: data/processed/zones
+      hash: md5
+      md5: 708ff5970174018e8ab0da4c2d26b05c.dir
+      size: 1827328
+      nfiles: 4
