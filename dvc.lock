@@ -113,3 +113,29 @@ stages:
       md5: 708ff5970174018e8ab0da4c2d26b05c.dir
       size: 1827328
       nfiles: 4
+  meteo:
+    cmd: uv run python -m smart_farming.ingestion.meteo
+    deps:
+    - path: src/smart_farming/ingestion/meteo.py
+      hash: md5
+      md5: 73c42ef47781e38a2085274c244cc361
+      size: 5336
+    outs:
+    - path: data/processed/meteo
+      hash: md5
+      md5: ccf95a7969c5db935d106f6d5e5f6597.dir
+      size: 87485
+      nfiles: 1
+    - path: data/raw/meteo
+      hash: md5
+      md5: 102212fbb37fdbf52459eb103788e71b.dir
+      size: 65076
+      nfiles: 1
+    - path: reports/meteo_cumul_pluie.png
+      hash: md5
+      md5: 72600962b22459817bafc2cb6c04db52
+      size: 64741
+    - path: reports/meteo_mensuelle.csv
+      hash: md5
+      md5: 60cbac201044c1aefa75cad3a19b2bc8
+      size: 301

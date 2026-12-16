@@ -141,3 +141,8 @@ Les erreurs restent entre maladies d'une même plante ; la principale confusion 
 uv run streamlit run dashboard/app.py
 ```
 Carte interactive de l'indice choisi (NDVI, NDMI ou NDRE) pour chacune des 39 dates de la saison, avec la courbe des moyennes.
+
+### Météo de la saison (T12)
+![Pluie cumulée par saison](reports/meteo_cumul_pluie.png)
+
+Automne 2025 très sec (2 mm en octobre pour une normale de 39 mm), puis hiver exceptionnellement pluvieux (décembre-janvier 3 à 4 fois la normale) : cohérent avec le retard de végétation (z NDVI négatif en novembre) puis la saison plus verte que la normale (z NDVI ≈ +1,4 en février-mars) détectés par le satellite.

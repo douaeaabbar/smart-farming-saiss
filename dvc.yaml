@@ -50,3 +50,15 @@ stages:
       - src/smart_farming/processing/zones.py
     outs:
       - data/processed/zones
+
+  meteo:
+    cmd: uv run python -m smart_farming.ingestion.meteo
+    deps:
+      - src/smart_farming/ingestion/meteo.py
+    outs:
+      - data/raw/meteo
+      - data/processed/meteo
+      - reports/meteo_mensuelle.csv:
+          cache: false
+      - reports/meteo_cumul_pluie.png:
+          cache: false    
