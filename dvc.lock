@@ -105,8 +105,8 @@ stages:
       nfiles: 990
     - path: src/smart_farming/processing/zones.py
       hash: md5
-      md5: 7f810e7fcdb1a8ebc43fe91ea586c1e0
-      size: 6475
+      md5: cc6098c12bfc8ef23442f8b338ee0b40
+      size: 6477
     outs:
     - path: data/processed/zones
       hash: md5
@@ -118,8 +118,8 @@ stages:
     deps:
     - path: src/smart_farming/ingestion/meteo.py
       hash: md5
-      md5: 73c42ef47781e38a2085274c244cc361
-      size: 5336
+      md5: 155cc5d8446a66358aef6cec2658eb52
+      size: 5198
     outs:
     - path: data/processed/meteo
       hash: md5
@@ -139,3 +139,26 @@ stages:
       hash: md5
       md5: 60cbac201044c1aefa75cad3a19b2bc8
       size: 301
+  risque:
+    cmd: uv run python -m smart_farming.risk.score
+    deps:
+    - path: data/processed/meteo
+      hash: md5
+      md5: ccf95a7969c5db935d106f6d5e5f6597.dir
+      size: 87485
+      nfiles: 1
+    - path: data/processed/zones
+      hash: md5
+      md5: 708ff5970174018e8ab0da4c2d26b05c.dir
+      size: 1827328
+      nfiles: 4
+    - path: src/smart_farming/risk/score.py
+      hash: md5
+      md5: 50606c51f48de5f28bf8cdeff80c8f57
+      size: 5268
+    outs:
+    - path: data/processed/risque
+      hash: md5
+      md5: 13f807016cd4040bb24974ee1948416b.dir
+      size: 1422412
+      nfiles: 2

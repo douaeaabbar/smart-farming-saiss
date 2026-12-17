@@ -62,3 +62,12 @@ stages:
           cache: false
       - reports/meteo_cumul_pluie.png:
           cache: false    
+
+  risque:
+    cmd: uv run python -m smart_farming.risk.score
+    deps:
+      - data/processed/zones
+      - data/processed/meteo
+      - src/smart_farming/risk/score.py
+    outs:
+      - data/processed/risque       
