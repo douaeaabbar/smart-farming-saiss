@@ -2,7 +2,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from smart_farming.risk.score import niveau, niveau_confirme, note_depuis_z, score_risque
+from smart_farming.risk.score import (
+    combiner_meteo_sol,
+    niveau,
+    niveau_confirme,
+    note_depuis_z,
+    score_risque,
+)
 
 
 def test_note_depuis_z():
@@ -24,3 +30,8 @@ def test_niveau_confirme_sur_deux_dates():
     niveaux = pd.Series([2, 2, 0, 1, np.nan, 1])  # vide = date nuageuse
     attendu = [0, 2, 0, 0, np.nan, 1]
     assert niveau_confirme(niveaux).tolist() == pytest.approx(attendu, nan_ok=True)
+
+
+def test_combiner_meteo_sol():
+    combine = combiner_meteo_sol([0.8, 0.8], [0.2, np.nan])
+    assert combine.tolist() == pytest.approx([0.5, 0.8])  # sans capteur : la météo seule

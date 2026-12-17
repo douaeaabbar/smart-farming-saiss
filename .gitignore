@@ -44,3 +44,5 @@ mlflow.db
 
 # Les données (data/) sont suivies par DVC :
 # DVC écrit ses propres .gitignore dans les sous-dossiers de data/.
+
+data/raw/iot/recus.csv

@@ -142,6 +142,11 @@ stages:
   risque:
     cmd: uv run python -m smart_farming.risk.score
     deps:
+    - path: data/processed/iot
+      hash: md5
+      md5: 1409526b06b1a126c20e33c617d63016.dir
+      size: 522868
+      nfiles: 1
     - path: data/processed/meteo
       hash: md5
       md5: ccf95a7969c5db935d106f6d5e5f6597.dir
@@ -154,11 +159,42 @@ stages:
       nfiles: 4
     - path: src/smart_farming/risk/score.py
       hash: md5
-      md5: 50606c51f48de5f28bf8cdeff80c8f57
-      size: 5268
+      md5: 6690988282da22e5a5b61a30695416be
+      size: 6011
     outs:
     - path: data/processed/risque
       hash: md5
-      md5: 13f807016cd4040bb24974ee1948416b.dir
-      size: 1422412
+      md5: 9e5501e01c2b58d258b07c724fb3ed60.dir
+      size: 1435117
       nfiles: 2
+  iot:
+    cmd: uv run python -m smart_farming.iot.simulateur
+    deps:
+    - path: data/processed/meteo
+      hash: md5
+      md5: ccf95a7969c5db935d106f6d5e5f6597.dir
+      size: 87485
+      nfiles: 1
+    - path: data/processed/zones
+      hash: md5
+      md5: 708ff5970174018e8ab0da4c2d26b05c.dir
+      size: 1827328
+      nfiles: 4
+    - path: src/smart_farming/iot/simulateur.py
+      hash: md5
+      md5: a3726d8b0bb6704f29c8c784ca70f915
+      size: 6555
+    outs:
+    - path: data/processed/iot
+      hash: md5
+      md5: 1409526b06b1a126c20e33c617d63016.dir
+      size: 522868
+      nfiles: 1
+    - path: data/raw/iot/capteurs.csv
+      hash: md5
+      md5: 88d29ae3257e09e1a876f32de303a969
+      size: 421
+    - path: data/raw/iot/mesures_horaires.parquet
+      hash: md5
+      md5: 9b1f0831e45bdddba4dbf1c7a8c91873
+      size: 383799

@@ -12,16 +12,17 @@ import numpy as np
 import pandas as pd
 
 from smart_farming.ingestion.meteo import FICHIER_METEO
+from smart_farming.iot.simulateur import FICHIER_JOURNALIER as FICHIER_SOL
 from smart_farming.processing.zones import FICHIER_ZSCORES
 
-# poids de chaque composante (spécification, section 9)
+# poids de chaque composante (spécification, section 9) ; "meteo" = météo et sol
 POIDS = {"vigueur": 0.30, "eau": 0.30, "meteo": 0.25, "ia": 0.15}
 # colonne de z-score utilisée par chaque composante ; l'IA arrivera avec T8-T9
 SOURCES = {"vigueur": "z_ndvi", "eau": "z_ndmi", "meteo": "z_bilan"}
 CAUSES = {
     "vigueur": "végétation plus faible que la normale",
     "eau": "stress hydrique des feuilles",
-    "meteo": "déficit de pluie",
+    "meteo": "manque d'eau (pluie, sol)",
     "ia": "anomalie détectée par l'IA",
 }
 NIVEAUX = ["vert", "orange", "rouge"]
@@ -57,6 +58,12 @@ def niveau_confirme(niveaux: pd.Series) -> pd.Series:
     return np.minimum(niveaux, precedent).where(niveaux.notna())
 
 
+def combiner_meteo_sol(note_meteo, note_sol) -> np.ndarray:
+    """Moyenne de la note météo et de la note du capteur ; météo seule sans capteur."""
+    note_meteo, note_sol = np.asarray(note_meteo, float), np.asarray(note_sol, float)
+    return np.where(np.isnan(note_sol), note_meteo, (note_meteo + note_sol) / 2)
+
+
 def cause_principale(notes: pd.DataFrame) -> pd.Series:
     """La composante qui pèse le plus dans le score."""
     contributions = notes.fillna(0) * pd.Series(POIDS)[notes.columns]
@@ -90,9 +97,13 @@ def ecrire_zones_risque(df: pd.DataFrame, fichier: Path) -> int:
 def main() -> None:
     zones = pd.read_parquet(FICHIER_ZSCORES)
     meteo = pd.read_parquet(FICHIER_METEO)[["date", "bilan_30j", "z_bilan"]]
+    sol = pd.read_parquet(FICHIER_SOL, columns=["date", "h3", "humidite", "z_sol"])
     df = zones.merge(meteo, on="date", how="left")  # même météo pour toutes les zones (1 point)
+    df = df.merge(sol, on=["date", "h3"], how="left")  # capteur : seulement 12 zones équipées
 
     notes = pd.DataFrame({nom: note_depuis_z(df[col]) for nom, col in SOURCES.items()})
+    df["note_sol"] = note_depuis_z(df["z_sol"])
+    notes["meteo"] = combiner_meteo_sol(notes["meteo"], df["note_sol"])
     notes["ia"] = np.nan  # pas encore de modèle d'IA branché sur les zones
     notes.index = df.index
     for nom in notes.columns:

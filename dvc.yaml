@@ -68,6 +68,18 @@ stages:
     deps:
       - data/processed/zones
       - data/processed/meteo
+      - data/processed/iot
       - src/smart_farming/risk/score.py
     outs:
-      - data/processed/risque       
+      - data/processed/risque      
+
+  iot:
+    cmd: uv run python -m smart_farming.iot.simulateur
+    deps:
+      - data/processed/meteo
+      - data/processed/zones
+      - src/smart_farming/iot/simulateur.py
+    outs:
+      - data/raw/iot/capteurs.csv
+      - data/raw/iot/mesures_horaires.parquet
+      - data/processed/iot    
