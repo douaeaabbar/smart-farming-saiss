@@ -82,4 +82,27 @@ stages:
     outs:
       - data/raw/iot/capteurs.csv
       - data/raw/iot/mesures_horaires.parquet
-      - data/processed/iot    
+      - data/processed/iot
+
+  patches:
+    cmd: uv run python -m smart_farming.models.patches
+    deps:
+      - data/raw/sentinel2
+      - data/processed/indices
+      - data/raw/historique
+      - src/smart_farming/models/patches.py
+    outs:
+      - data/processed/patches
+
+  unet:
+    cmd: uv run python -m smart_farming.models.unet
+    deps:
+      - data/processed/patches
+      - src/smart_farming/models/unet.py
+    outs:
+      - models/unet_anomalies.pt
+      - reports/t9_exemples.png:
+          cache: false
+    metrics:
+      - reports/metriques_t9.json:
+          cache: false        

@@ -198,3 +198,56 @@ stages:
       hash: md5
       md5: 9b1f0831e45bdddba4dbf1c7a8c91873
       size: 383799
+  patches:
+    cmd: uv run python -m smart_farming.models.patches
+    deps:
+    - path: data/processed/indices
+      hash: md5
+      md5: 5563eb33cef37c8e9098733e187bb2b8.dir
+      size: 414120905
+      nfiles: 712
+    - path: data/raw/historique
+      hash: md5
+      md5: 4d73634278f9b87a8a6d263819ad978c.dir
+      size: 720253651
+      nfiles: 990
+    - path: data/raw/sentinel2
+      hash: md5
+      md5: 881fb26a78629fc9abe441dae90a3551.dir
+      size: 402482133
+      nfiles: 1414
+    - path: src/smart_farming/models/patches.py
+      hash: md5
+      md5: 10169551042b90ed60fa3deb66c38021
+      size: 4879
+    outs:
+    - path: data/processed/patches
+      hash: md5
+      md5: 75e00a93799f778ef94b7ffbc8c17e77.dir
+      size: 260454622
+      nfiles: 1
+  unet:
+    cmd: uv run python -m smart_farming.models.unet
+    deps:
+    - path: data/processed/patches
+      hash: md5
+      md5: 75e00a93799f778ef94b7ffbc8c17e77.dir
+      size: 260454622
+      nfiles: 1
+    - path: src/smart_farming/models/unet.py
+      hash: md5
+      md5: e18242e1b109b07dfd58f5a569dd7fc2
+      size: 9221
+    outs:
+    - path: models/unet_anomalies.pt
+      hash: md5
+      md5: f910af81b992bf8533b839f929eb2272
+      size: 1976699
+    - path: reports/metriques_t9.json
+      hash: md5
+      md5: e1dfae47ec090bae81d44518fc454dd8
+      size: 119
+    - path: reports/t9_exemples.png
+      hash: md5
+      md5: b5db986fb3c3ba90ff44d7b515abb609
+      size: 1237950
