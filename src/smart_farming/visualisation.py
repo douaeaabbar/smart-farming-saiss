@@ -1,7 +1,8 @@
-"""T6 - Fonctions pour afficher les indices sur une carte web."""
+"""T6 et T16 - Fonctions pour afficher les indices et les zones à risque sur une carte web."""
 
 import matplotlib
 import numpy as np
+import pandas as pd
 from matplotlib.colors import Normalize
 from pyproj import Transformer
 
@@ -38,3 +39,31 @@ def limites_wgs84(x: np.ndarray, y: np.ndarray) -> list[list[float]]:
     vers_latlon = Transformer.from_crs(CRS_CUBE, CRS_CARTE, always_xy=True)
     lons, lats = vers_latlon.transform([xmin, xmin, xmax, xmax], [ymin, ymax, ymin, ymax])
     return [[min(lats), min(lons)], [max(lats), max(lons)]]
+
+
+# --- T16 : zones à risque ---
+NOMS_NIVEAU = {0: "vert", 1: "orange", 2: "rouge"}
+COULEURS_NIVEAU = {0: "#1a9850", 1: "#fd8d3c", 2: "#d73027"}
+COULEUR_SANS_IMAGE = "#bdbdbd"  # zone cachée par les nuages ce jour-là
+
+
+def geojson_risque(zones: dict, scores: pd.DataFrame) -> dict:
+    """Ajoute à chaque hexagone son score, son niveau confirmé, sa cause et sa couleur."""
+    par_zone = scores.set_index("h3")
+    entites = []
+    for entite in zones["features"]:
+        h3_id = entite["properties"]["h3"]
+        ligne = par_zone.loc[h3_id] if h3_id in par_zone.index else None
+        if ligne is None or pd.isna(ligne["niveau_confirme"]):
+            proprietes = {"score": "-", "niveau": "sans image", "cause": "-"}
+            couleur = COULEUR_SANS_IMAGE
+        else:
+            niveau = int(ligne["niveau_confirme"])
+            proprietes = {
+                "score": f"{ligne['score']:.0f}",
+                "niveau": NOMS_NIVEAU[niveau],
+                "cause": ligne["cause"],
+            }
+            couleur = COULEURS_NIVEAU[niveau]
+        entites.append({**entite, "properties": {"h3": h3_id, **proprietes, "couleur": couleur}})
+    return {"type": "FeatureCollection", "features": entites}
